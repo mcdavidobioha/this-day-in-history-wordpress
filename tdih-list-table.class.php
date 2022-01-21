@@ -353,7 +353,7 @@ class TDIH_List_Table extends WP_List_Table {
 					<?php _e('Event In History', 'this-day-in-history'); ?>
 					<?php if ($this->current_action() == 'edit') { echo '<a href="'.admin_url('?page=this-day-in-history&action=new').'" class="add-new-h2">'._x('Add New', 'post').'</a>';
 
-                        echo '<a href="'.admin_url('?page=this-day-in-history&action=new').'" class="add-new-h2">'._x('Get Event', 'post').'</a>';
+                        echo '<a href="'.admin_url('?page=this-day-in-history&action=new').'" class="add-new-h2">'._x('Fetch Event', 'fetch-events').'</a>';
                     } ?>
 				</h2>
 				<div id="ajax-response"></div>
@@ -400,51 +400,182 @@ class TDIH_List_Table extends WP_List_Table {
 		wp_redirect($url);
 	}
 
+    public function parse_history(){
+
+
+    }
+
 	private function item_list() {
+		add_thickbox();
+
 
 		?>
 			<div class="wrap">
+                <style>
+                    #TB_ajaxContent{
+                        width: 100% !important;
+                    }
+                </style>
 				<h2>
 					<?php _e('Event In History', 'this-day-in-history'); ?>
 					<a href="<?php echo admin_url('?page=this-day-in-history&action=new'); ?>" class="add-new-h2"><?php _ex('Add New','post'); ?></a>
 <!--                    new button to fetch evens-->
-                    <a id="myevents" href="#" class="add-new-h2"><?php _ex('Fetch Events','post'); ?></a>
-                    <div class="modal fade" id="bsModalPlugin" tabindex="-1" role="dialog" aria-labelledby="bsModalPluginLabel" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <?php if( $options['title'] ) { ?>
-                                        <h5 class="modal-title" id="bsModalPluginLabel"><?php echo esc_html( $options['title'] ); ?></h5>
-                                    <?php } ?>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <?php echo $options['content']; ?>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- END Modal -->
-                    <script>
-                        jQuery(document).ready(function($) {
-                        $('#myevents').click(function(e){
 
-                            // do validation actions here
-                            // if (!$(this).hasClass('values-confirmed')) {
-                            //     e.preventDefault();
-                            alert('events')
-                            console.log(e)
-                            // $('#sis-dialog').dialog('open');
-                            // }
-                        });
-                            })
-                    </script>
+
+
+                    <a href="#TB_inline?&width=600&height=550&inlineId=myhistoryevents" class=" add-new-h2 thickbox"><?php _ex('Fetch Events','fetch-events'); ?></a>
+
+                    <!-- END Modal -->
+
 				</h2>
+                <?php   $history = json_decode(build_history('18','6')) ;
+                
+
+
+                ?>
+                <div id="myhistoryevents" style="display:none;">
+
+
+
+                    <form>
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">Email address</label>
+                            <input class="form-control" placeholder="Select Date" type="date" name="evdate" id="evdate">
+                            <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                        </div>
+                        <button class="btn btn-primary" type="button" name="getevdate" id="getevdate">Fetch Events</button>
+                    </form>
+
+                        <table class="table table-striped table-responsive " width="100%">
+                            <thead>
+                            <tr>
+                                <th class="active">
+                                    <input type="checkbox" class="select-all checkbox" name="select-all" />
+                                </th>
+                                <th>S/N</th>
+                                <th>Thumbnail</th>
+                                <th>On This Day</th>
+                                <th>Year</th>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+							<?php
+                            $i = 1;
+                            foreach ($history->data as $datum):
+                                ?>
+                                <tr >
+                                    <td class="active">
+                                        <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" />
+                                    </td>
+                                    <td><?php echo  $i ?></td>
+                                    <td><img src="<?php echo $datum->thumbnail ?>" style="width: 100px" class="rounded-1 img-fluid"></td>
+
+                                    <td><?php echo $datum->title ?></td>
+                                    <td><?php echo $datum->year ?></td>
+
+
+
+                                </tr>
+							<?php
+
+                            $i++;
+
+                            endforeach; ?>
+                            </tbody>
+
+                        </table>
+                    <div class="btn-group d-flex flex-wrap justify-content-center" role="group">
+                        <button id="select-all" class="btn btn-outline-primary mr-2">SelectAll/Cancel</button>
+                        <button id="select-invert" class="btn btn-outline-primary mr-2">Invert</button>
+                        <button id="selected" class="btn btn-primary">Import Selected</button>
+                    </div>
+
+                    </div>
+                </div>
+                <script>
+                    jQuery(document).ready(function($) {
+                        $(function(){
+
+
+                            $("#getevdate").on("click", ()=> {
+                                let date = $("#evdate").val(), cldate = date.replace("-", " "),  arrdate = cldate.split(" "), clarr = arrdate[1].replace("-", " "), regExp = /^0[0-9].*$/, day = clarr.split(" ")[0], month = clarr.split(" ")[1], newday =   day.replace(/^0+/, '') , newmonth =  month.replace(/^0+/, '')
+
+                                
+                                console.log(newday, newmonth)
+                                
+                                $.ajax({
+                                    type: "post",
+                                    url: cpm_object.ajax_url,
+                                    data: {action: 'set_form', day: newday, month: newmonth}
+                                    dataType: "json"
+                                }).done( (res)=> {
+                                    console.log(res, $(this).data)
+                                })
+
+                            })
+                            //button select all or cancel
+                            $("#select-all").click(function () {
+                                var all = $("input.select-all")[0];
+                                all.checked = !all.checked
+                                var checked = all.checked;
+                                $("input.select-item").each(function (index,item) {
+                                    item.checked = checked;
+                                });
+                            });
+
+                            //button select invert
+                            $("#select-invert").click(function () {
+                                $("input.select-item").each(function (index,item) {
+                                    item.checked = !item.checked;
+                                });
+                                checkSelected();
+                            });
+
+                            //button get selected info
+                            $("#selected").click(function () {
+                                var items=[];
+                                $("input.select-item:checked:checked").each(function (index,item) {
+                                    items[index] = item.value;
+                                });
+                                if (items.length < 1) {
+                                    alert("no selected items!!!");
+                                }else {
+                                    var values = items.join(',');
+                                    console.log(values);
+                                    var html = $("<div></div>");
+                                    html.html("selected:"+values);
+                                    html.appendTo("body");
+                                }
+                            });
+
+                            //column checkbox select all or cancel
+                            $("input.select-all").click(function () {
+                                var checked = this.checked;
+                                $("input.select-item").each(function (index,item) {
+                                    item.checked = checked;
+                                });
+                            });
+
+                            //check selected items
+                            $("input.select-item").click(function () {
+                                var checked = this.checked;
+                                console.log(checked);
+                                checkSelected();
+                            });
+
+                            //check is all selected
+                            function checkSelected() {
+                                var all = $("input.select-all")[0];
+                                var total = $("input.select-item").length;
+                                var len = $("input.select-item:checked:checked").length;
+                                console.log("total:"+total);
+                                console.log("len:"+len);
+                                all.checked = len===total;
+                            }
+                        });
+                    })
+                </script>
 				<form id="search-event-list" method="get">
 					<input type="hidden" name="page" value="this-day-in-history" />
 					<?php $this->search_box(__('Search Historic Events', 'this-day-in-history'), 'tdih'); ?>
@@ -453,49 +584,10 @@ class TDIH_List_Table extends WP_List_Table {
 					<input type="hidden" name="noheader" value="true" />
 					<?php $this->display() ?>
 				</form>
-			</div>
 		<?php
 
 	}
 
-    function bootstrap_modal_generate( $options = array() ){
-        // if we have no options or very small body content return
-        if( empty($options) && strlen( $options['content'] ) > 5 ){
-            return;
-        }
-        // we'll be generating a standard modal with a header, close button and a body
-        // buffer the output
-        ob_start(); ?>
-        <!-- Modal -->
-        <div class="modal fade" id="bsModalPlugin" tabindex="-1" role="dialog" aria-labelledby="bsModalPluginLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <?php if( $options['title'] ) { ?>
-                            <h5 class="modal-title" id="bsModalPluginLabel"><?php echo esc_html( $options['title'] ); ?></h5>
-                        <?php } ?>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <?php echo $options['content']; ?>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- END Modal -->
-        <?php
-        // get the buffer
-        $modal_markup = ob_get_clean();
-        // return the markup for render
-        return $modal_markup;
-
-        var_dump($modal_markup);
-    }
 	private function item_update() {
 
 		check_admin_referer('this_day_in_history_add_edit');
@@ -549,7 +641,13 @@ class TDIH_List_Table extends WP_List_Table {
 
 		return $error;
 	}
+
+
+
+
+
 }
+
 
 ?>
 

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="4887f883-dd07-4076-a491-610427729abc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/enqueu-modal.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/bootstrap-modal-popups.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/bootstrap.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/bootstrap.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_enqueue.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_modal.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_modal_cpt.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/bootstrap.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/bootstrap.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/lib/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/licence.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/event-in-history.iml" beforeDir="false" afterPath="$PROJECT_DIR$/event-in-history.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/evh-shortcodes.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/fetch-path.php" beforeDir="false" afterPath="$PROJECT_DIR$/fetch-path.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tdih-list-table.class.php" beforeDir="false" afterPath="$PROJECT_DIR$/tdih-list-table.class.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tdih.css" beforeDir="false" afterPath="$PROJECT_DIR$/tdih.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/this-day-in-history.php" beforeDir="false" afterPath="$PROJECT_DIR$/this-day-in-history.php" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitSEFilterConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="LOCAL_BRANCH" />
+      <filtered-out-file-type name="REMOTE_BRANCH" />
+      <filtered-out-file-type name="TAG" />
+      <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
+    </file-type-list>
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP">
+    <include_path>
+      <path value="$PROJECT_DIR$/../../../../wordpress" />
+    </include_path>
+  </component>
+  <component name="ProjectId" id="23rtDeseJRdCH4GGWgvCPECDdFn" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\xampp\htdocs\myprojects\shcentral\testpress\wp-content\plugins\event-in-history" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="4887f883-dd07-4076-a491-610427729abc" name="Changes" comment="" />
+      <created>1642503918955</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1642503918955</updated>
+      <workItem from="1642503922048" duration="9480000" />
+      <workItem from="1642525755857" duration="156000" />
+      <workItem from="1642547987176" duration="254000" />
+      <workItem from="1642574533285" duration="3165000" />
+      <workItem from="1642695734685" duration="818000" />
+      <workItem from="1642697085997" duration="991000" />
+      <workItem from="1642698326917" duration="2583000" />
+      <workItem from="1642752139861" duration="27035000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="WordPressConfiguration" enabled="true">
+    <wordpressPath>C:\xampp\htdocs\myprojects\shcentral\wordpress</wordpressPath>
+  </component>
+</project>

@@ -95,7 +95,7 @@ function tdih_add_event_to_menu() {
 	$wp_admin_bar->add_node(array(
 		'id'     => 'add-tdih-event',
 		'parent' => 'new-content',
-		'title'  => __('Historic Event', 'this-day-in-history'),
+		'title'  => __('Event In History', 'this-day-in-history'),
 		'href'   => admin_url('admin.php?page=this-day-in-history&action=new'),
 		'meta'   => false));
 }
@@ -126,8 +126,9 @@ add_filter('dashboard_glance_items', 'tdih_glance_items', 10, 1);
 function tdih_add_menu() {
 	global $tdih_screen;
 
-	$tdih_screen = add_menu_page(__('Event In History', 'this-day-in-history'), __('Historic Events', 'this-day-in-history'), 'manage_tdih_events', 'this-day-in-history', 'tdih_display_list', 'dashicons-backup', 21);
+	$tdih_screen = add_menu_page(__('Event In History', 'this-day-in-history'), __('Events In History', 'this-day-in-history'), 'manage_tdih_events', 'this-day-in-history', 'tdih_display_list', 'dashicons-hourglass', 21);
 	add_submenu_page('this-day-in-history', __('Event In History', 'this-day-in-history'), __('All Events', 'this-day-in-history'), 'manage_tdih_events', 'this-day-in-history');
+	add_submenu_page('this-day-in-history', __('Event In History', 'this-day-in-history'), __('Fetch Events', 'this-day-in-history'), 'manage_tdih_events', '?page=this-day-in-history&action=fetch_events');
 	add_submenu_page('this-day-in-history', __('Event In History', 'this-day-in-history'), __('Add New', 'this-day-in-history'), 'manage_tdih_events', '?page=this-day-in-history&action=new');
 	add_submenu_page('this-day-in-history', __('Event In History', 'this-day-in-history'), __('Event Types', 'this-day-in-history'), 'manage_tdih_events', 'edit-tags.php?taxonomy=event_type');
 	add_action('load-'.$tdih_screen, 'tdih_add_help_tab');
@@ -557,6 +558,157 @@ function tdih_admin_notices(){
 }
 
 add_action('admin_notices', 'tdih_admin_notices');
+
+
+//fetch sumarry from wikipedia
+function summary($slug){
+
+	$url = "https://en.wikipedia.org/api/rest_v1/page/summary/";
+
+	$request = wp_remote_get($url.$slug);
+
+return json_decode(wp_remote_retrieve_body( $request ));
+
+}
+
+//build history
+function build_history($day, $month)
+{
+//
+//    var_dump(summary('adolf_hitler'));
+
+    $url = 'https://byabbe.se/on-this-day/';
+
+	if (intval($month) && intval($day)) {
+//            $channel = $this->url . $month . '/' . $day;
+		$channel = $url . $month . '/' . $day.'/events.json';
+
+		$result =  wp_remote_get($channel);
+		$res = json_decode(wp_remote_retrieve_body( $result ));
+
+
+
+		$data = array();
+
+
+		$events = !empty($res->events) ? $res->events : "";
+
+
+		foreach ($events as $item):
+
+			$getTitle = array();
+
+			foreach ($item->wikipedia as $as ):
+				$getTitle[] =  $as->title;
+			endforeach;
+
+			$dexm = array();
+
+			$normalized = implode(" ",$getTitle);
+			$canonical = str_replace(" ", "_", $normalized);
+			$arr_str = explode(" ", $canonical);
+
+			for ($x=0; $x<=count($arr_str);$x++):
+
+
+
+				$dexm[] = summary($arr_str[0]);
+
+
+				break;
+
+
+			endfor;
+
+			$descript = "";
+			$thumb = "";
+			if(!empty($dexm[0]) && $dexm[0]->title !== "Not found." && !empty($dexm[0]->title) && !empty($dexm[0]->extract) && $dexm[0]->type !==  "https://mediawiki.org/wiki/HyperSwitch/errors/not_found") {
+				$descript = (!empty($dexm[0]->extract)) ? $dexm[0]->extract : "";
+				$thumb = (!empty($dexm[0]->thumbnail->source)) ? $dexm[0]->thumbnail->source : "" ;
+			}
+
+
+
+			$data[] = array(
+
+				'title' => $item->description,
+				'year' => $res->date.' '.$item->year,
+				'general_url' => $res->wikipedia,
+				'description'=> $descript,
+				'thumbnail'=> $thumb
+			);
+
+		endforeach;
+
+
+
+	} else {
+		echo 'month and date must be numbers';
+	}
+
+
+	$response = array(
+		'data' => $data
+	);
+
+
+	return json_encode($response);
+
+
+}
+
+
+add_action('admin_enqueue_scripts', 'enqueue_modal_window_assets');
+
+function enqueue_modal_window_assets()
+{
+	// Check that we are on the right screen
+	if (get_current_screen()->id === "toplevel_page_this-day-in-history") {
+		// Enqueue the assets
+		wp_enqueue_style('thickbox');
+		wp_enqueue_script('plugin-install');
+        wp_enqueue_style('bootstrap_css', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css');
+        wp_enqueue_script('bootstrap_js', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js');
+
+  ?>
+<style>
+    body, html {
+        background: inherit !important;
+        background-color: inherit !important;
+
+    }
+</style>
+<?php
+
+	}
+
+}
+
+function ajax_form_scripts() {
+	$translation_array = array(
+        'ajax_url' => admin_url( 'admin-ajax.php' )
+    );
+    wp_localize_script( 'main', 'cpm_object', $translation_array );
+
+}
+add_action( 'wp_enqueue_scripts', 'ajax_form_scripts' );
+
+add_action('wp_ajax_set_form','set_form');
+add_action('wp_ajax_nopriv_set_form','set_form');
+
+
+function set_form(){
+
+    $day = $_POST['day'];
+    $month = $_POST['month'];
+
+    $history = build_history($day, $month);
+
+    echo $history;
+}
+
+
+
 
 /* Add text domain */
 
