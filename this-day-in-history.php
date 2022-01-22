@@ -669,43 +669,49 @@ function enqueue_modal_window_assets()
 		wp_enqueue_script('plugin-install');
         wp_enqueue_style('bootstrap_css', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css');
         wp_enqueue_script('bootstrap_js', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js');
+        wp_register_script('js_includes', plugin_dir_url(__FILE__).'include.js');
+        wp_enqueue_script('js_includes');
+        wp_enqueue_script('bootstrap_js', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js');
 
-  ?>
-<style>
-    body, html {
-        background: inherit !important;
-        background-color: inherit !important;
 
-    }
-</style>
-<?php
 
 	}
 
 }
+add_action('wp_head', 'myplugin_ajaxurl');
 
-function ajax_form_scripts() {
-	$translation_array = array(
-        'ajax_url' => admin_url( 'admin-ajax.php' )
-    );
-    wp_localize_script( 'main', 'cpm_object', $translation_array );
 
+
+function myplugin_ajaxurl() {
+
+	echo '<script type="text/javascript">
+           var ajaxurl = "' . admin_url('admin-ajax.php') . '";
+         </script>';
 }
-add_action( 'wp_enqueue_scripts', 'ajax_form_scripts' );
 
-add_action('wp_ajax_set_form','set_form');
-add_action('wp_ajax_nopriv_set_form','set_form');
+// THE AJAX ADD ACTIONS
+add_action( 'wp_ajax_set_form', 'set_form' );    //execute when wp logged in
+add_action( 'wp_ajax_nopriv_set_form', 'set_form'); //execute when logged out
 
+add_action('wp_enqueue_scripts', 'build_history');
 
 function set_form(){
 
     $day = $_POST['day'];
     $month = $_POST['month'];
 
-    $history = build_history($day, $month);
+    $history = build_history('1', '11');
 
-    echo $history;
+
+    var_dump($history);
+
+    echo json_encode($day);
+
+    wp_die();
 }
+
+
+set_form();
 
 
 

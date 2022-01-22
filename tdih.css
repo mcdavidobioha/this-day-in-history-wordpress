@@ -1,6 +1,11 @@
 /*
   Event In History Plugin CSS
 */
+body, html {
+    background: inherit !important;
+    /*background-color: inherit !important;*/
+
+}
 
 
 /* Admin Screens */

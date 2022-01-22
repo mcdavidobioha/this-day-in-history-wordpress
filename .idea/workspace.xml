@@ -2,36 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4887f883-dd07-4076-a491-610427729abc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/Project.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/enqueu-modal.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/bootstrap-modal-popups.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/bootstrap.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/bootstrap.min.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/css/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_enqueue.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_modal.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/bootstrap_modal_cpt.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/includes/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/bootstrap.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/bootstrap.min.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/js/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/lib/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bootstrap-modal-plugin-master/licence.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/event-in-history.iml" beforeDir="false" afterPath="$PROJECT_DIR$/event-in-history.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/evh-shortcodes.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/fetch-path.php" beforeDir="false" afterPath="$PROJECT_DIR$/fetch-path.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.php" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/include.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tdih-list-table.class.php" beforeDir="false" afterPath="$PROJECT_DIR$/tdih-list-table.class.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tdih.css" beforeDir="false" afterPath="$PROJECT_DIR$/tdih.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test.php" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/this-day-in-history.php" beforeDir="false" afterPath="$PROJECT_DIR$/this-day-in-history.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,6 +15,13 @@
   </component>
   <component name="ComposerSettings">
     <execution />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -75,6 +56,9 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\xampp\htdocs\myprojects\shcentral\testpress\wp-content\plugins\event-in-history" />
     </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\xampp\htdocs\myprojects\shcentral\testpress\wp-content\plugins\event-in-history\js" />
+    </key>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -91,7 +75,7 @@
       <workItem from="1642695734685" duration="818000" />
       <workItem from="1642697085997" duration="991000" />
       <workItem from="1642698326917" duration="2583000" />
-      <workItem from="1642752139861" duration="27035000" />
+      <workItem from="1642752139861" duration="36784000" />
     </task>
     <servers />
   </component>
