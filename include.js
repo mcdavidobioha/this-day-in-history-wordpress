@@ -11,7 +11,7 @@ jQuery(document).ready(function($) {
             $.ajax({
                 url: ajaxurl,
                 type:"post",
-                // dataType:'json',
+                dataType:'json',
                 data: {
                     action:'set_form',
                     day:newday,

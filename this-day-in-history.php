@@ -699,19 +699,33 @@ function set_form(){
 
     $day = $_POST['day'];
     $month = $_POST['month'];
+//
+    $history = json_decode(build_history($day, $month));
 
-    $history = build_history('1', '11');
+    $data = array();
 
 
-    var_dump($history);
 
-    echo json_encode($day);
+    foreach ($history->data as $item):
+
+        $data[] = array(
+
+	        'title' => $item->title,
+	        'year' => $item->year,
+	        'general_url' => $item->wikipedia,
+	        'description'=> $item->description,
+	        'thumbnail'=> $item->thumbnail
+        );
+
+    echo json_encode($item->year);
+        endforeach;
+
 
     wp_die();
 }
 
 
-set_form();
+//set_form();
 
 
 
