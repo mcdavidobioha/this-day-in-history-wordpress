@@ -445,46 +445,9 @@ class TDIH_List_Table extends WP_List_Table {
                         <input hidden name="set_form">
                         <button class="btn btn-primary" type="button" name="getevdate" id="getevdate">Fetch Events</button>
                     </form>
+                        <div id="table-root">
 
-                        <table class="table table-striped table-responsive " width="100%">
-                            <thead>
-                            <tr>
-                                <th class="active">
-                                    <input type="checkbox" class="select-all checkbox" name="select-all" />
-                                </th>
-                                <th>S/N</th>
-                                <th>Thumbnail</th>
-                                <th>On This Day</th>
-                                <th>Year</th>
-
-                            </tr>
-                            </thead>
-                            <tbody>
-							<?php
-                            $i = 1;
-                            //foreach ($history->data as $datum):
-                                ?>
-                                <tr >
-                                    <td class="active">
-                                        <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" />
-                                    </td>
-                                    <td><?php //echo  $i ?></td>
-                                    <td><img src="<?php //echo $datum->thumbnail ?>" style="width: 100px" class="rounded-1 img-fluid"></td>
-
-                                    <td><?php //echo $datum->title ?></td>
-                                    <td><?php //echo $datum->year ?></td>
-
-
-
-                                </tr>
-							<?php
-
-                            //$i++;
-
-                            //endforeach; ?>
-                            </tbody>
-
-                        </table>
+                        </div>
                     <div class="btn-group d-flex flex-wrap justify-content-center" role="group">
                         <button id="select-all" class="btn btn-outline-primary mr-2">SelectAll/Cancel</button>
                         <button id="select-invert" class="btn btn-outline-primary mr-2">Invert</button>

@@ -693,34 +693,34 @@ function myplugin_ajaxurl() {
 add_action( 'wp_ajax_set_form', 'set_form' );    //execute when wp logged in
 add_action( 'wp_ajax_nopriv_set_form', 'set_form'); //execute when logged out
 
-add_action('wp_enqueue_scripts', 'build_history');
 
 function set_form(){
 
     $day = $_POST['day'];
     $month = $_POST['month'];
-//
+////
     $history = json_decode(build_history($day, $month));
+//
+//    $data = array();
+//
+//
+//
+//    foreach ($history->data as $item):
+//
+//        $data[] = array(
+//
+//	        'title' => $item->title,
+//	        'year' => $item->year,
+//	        'general_url' => $item->wikipedia,
+//	        'description'=> $item->description,
+//	        'thumbnail'=> $item->thumbnail
+//        );
+//
+//    echo json_encode($item->year);
+//        endforeach;
 
-    $data = array();
 
-
-
-    foreach ($history->data as $item):
-
-        $data[] = array(
-
-	        'title' => $item->title,
-	        'year' => $item->year,
-	        'general_url' => $item->wikipedia,
-	        'description'=> $item->description,
-	        'thumbnail'=> $item->thumbnail
-        );
-
-    echo json_encode($item->year);
-        endforeach;
-
-
+    echo json_encode($history->data);
     wp_die();
 }
 

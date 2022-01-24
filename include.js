@@ -2,25 +2,165 @@
 jQuery(document).ready(function($) {
     $(function(){
 
+        function basename(path){
+            return path.split("/").reverse()[0]
+        }
+
+        const wiki_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
+
+        const third_party = 'https://byabbe.se/on-this-day/'
+
+        const  summary =  async (slug) => {
+
+      return  await  $.ajax({
+                url: wiki_url+slug , method: 'GET', dataType: "json"
+            })
+
+        }
+
+
+
         $("#getevdate").on("click", ()=> {
             let date = $("#evdate").val(), cldate = date.replace("-", " "),  arrdate = cldate.split(" "), clarr = arrdate[1].replace("-", " "), regExp = /^0[0-9].*$/, day = clarr.split(" ")[0], month = clarr.split(" ")[1], newday =   day.replace(/^0+/, '') , newmonth =  month.replace(/^0+/, '')
 
 
-            // console.log(ajaxurl);
 
-            $.ajax({
-                url: ajaxurl,
-                type:"post",
-                dataType:'json',
-                data: {
-                    action:'set_form',
-                    day:newday,
-                    month:newmonth
-                },
-                success: function(response){
-                    console.log(response)
-                }
-            });
+            if (parseInt(newday) && parseInt(newmonth)){
+
+                let channel = third_party+ newmonth + '/' + newday+'/events.json', data = []
+
+
+
+
+                //     html = '<table class="table table-striped table-responsive " width="100%">'
+                // html+= '<thead>'
+                // html+= ' <tr>'
+                // html+= '<th class="active">'
+                // html+= ' <input type="checkbox" class="select-all checkbox" name="select-all">'
+                // html+= '</th>'
+                // html+= '<th>S/N</th>'
+                // html+= ' <th>Thumbnail</th>'
+                // html+= '<th>On This Day</th>'
+                // html+= '<th>Summary</th>'
+                // html+= '</tr>'
+                // html+= '</thead>'
+                // html+= '<tbody id="data-tbody">'
+
+                let x =1;
+
+
+                $.ajax({
+                    url: channel,
+                    method: 'GET',
+                    dataType: 'JSON'
+                }).done( res => {
+
+                    let events = (res.events !== "" ) ? res.events: ""
+
+                    // let table = '<table>'
+                      var  table = '<table class="table table-striped table-responsive " width="100%">'
+                    table+= '<thead>'
+                    table+= ' <tr>'
+                    table+= '<th class="active">'
+                    table+= ' <input type="checkbox" class="select-all checkbox" name="select-all">'
+                    table+= '</th>'
+                    table+= '<th>S/N</th>'
+                    table+= ' <th>Thumbnail</th>'
+                    table+= '<th>On This Day</th>'
+                    table+= '<th>Summary</th>'
+                    table+= '</tr>'
+                    table+= '</thead>'
+                    table+= '<tbody >'
+
+                    let image = {}
+
+                    // table += '<tbody>'
+                    events.forEach( (index, value)=>{
+
+                        let wikiped = index.wikipedia[0], wikipedtitle = ""
+
+
+                        if (typeof wikiped !== "undefined"){
+
+                            wikipedtitle = wikiped.wikipedia
+
+                        }
+                        let getpath = new URL(wikipedtitle, location), titleslug = basename(getpath.pathname);
+
+                        table+='<tr> '
+                        summary(titleslug).then( res => {
+
+                            if (res !== "" && res.type !== "https://mediawiki.org/wiki/HyperSwitch/errors/not_found" && res.title !== "Not found.") {
+                                if (typeof res.originalimage !== "undefined" || typeof res.thumbnail !== "undefined") {
+
+
+                                    image[titleslug] =  (res.originalimage.source !== "") ? res.originalimage.source : res.thumbnail.source
+
+                                    var yru =(res.originalimage.source !== "") ? res.originalimage.source : res.thumbnail.source
+
+
+
+
+                                }
+
+                            }
+
+                            document.getElementById("data-image").innerHTML =yru
+                        })
+
+
+                          table+=  '<td class="active"> <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" /></td>'
+                          table+=  '<td> '+x+'</td>'
+
+
+                          table+=  '<td> '+index.description+'</td>'
+                          table+=  '<td>'+index.year+'</td>'
+                          table+=  '<td id="data-image">'+image+'</td>'
+                            table+='</tr>'
+                        x++
+                    })
+
+
+
+
+
+
+                    table += '</tbody>'
+                    table += '</table>'
+                    document.getElementById('table-root').innerHTML = table
+
+
+
+
+                })
+
+
+
+
+
+
+
+
+            }else {
+                alert('Day and Month must be numbers')
+            }
+
+
+
+
+            // $.ajax({
+            //     url: ajaxurl,
+            //     type:"post",
+            //     dataType:'json',
+            //     data: {
+            //         action:'set_form',
+            //         day:newday,
+            //         month:newmonth
+            //     },
+            //     success: function(response){
+            //         console.log(response)
+            //     }
+            // });
         });
         //button select all or cancel
         $("#select-all").click(function () {
@@ -41,21 +181,37 @@ jQuery(document).ready(function($) {
         });
 
         //button get selected info
-        $("#selected").click(function () {
-            var items=[];
+        // $("#selected").click(function () {
+        //     var items=[];
+        //     $("input.select-item:checked:checked").each(function (index,item) {
+        //         items[index] = item.value;
+        //     });
+        //     if (items.length < 1) {
+        //         alert("no selected items!!!");
+        //     }else {
+        //         var values = items.join(',');
+        //         console.log(values);
+        //         var html = $("<div></div>");
+        //         html.html("selected:"+values);
+        //         html.appendTo("body");
+        //     }
+        // });
+
+        $("#selected").on("click", (e)=> {
+            // console.log(e)
             $("input.select-item:checked:checked").each(function (index,item) {
-                items[index] = item.value;
-            });
-            if (items.length < 1) {
-                alert("no selected items!!!");
-            }else {
-                var values = items.join(',');
-                console.log(values);
-                var html = $("<div></div>");
-                html.html("selected:"+values);
-                html.appendTo("body");
-            }
-        });
+                        // items[index] = item.value;
+
+                        console.log(index)
+
+                console.log(item.closest("tr"))
+
+
+                    });
+            var $item = $().closest("tr")   // Finds the closest row <tr>
+                .find(".nr")     // Gets a descendent with class="nr"
+                .text();
+        })
 
         //column checkbox select all or cancel
         $("input.select-all").click(function () {

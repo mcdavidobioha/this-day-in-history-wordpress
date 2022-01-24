@@ -3,8 +3,6 @@
   <component name="ChangeListManager">
     <list default="true" id="4887f883-dd07-4076-a491-610427729abc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/include.js" beforeDir="false" afterPath="$PROJECT_DIR$/include.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/this-day-in-history.php" beforeDir="false" afterPath="$PROJECT_DIR$/this-day-in-history.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
