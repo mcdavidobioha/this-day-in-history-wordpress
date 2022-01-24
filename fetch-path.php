@@ -150,7 +150,7 @@ $history = json_decode($pr->build_history('18', '6'));
                                     <th>Year</th>
                                     <th>Title</th>
                                     <th>Descrpition</th>
-                                    <th>Wiki Url</th>
+                                    <th>Summary</th>
 
                                 </tr>
                                 </thead>

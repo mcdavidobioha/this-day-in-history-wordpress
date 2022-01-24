@@ -6,6 +6,7 @@ jQuery(document).ready(function($) {
             return path.split("/").reverse()[0]
         }
 
+
         const wiki_url = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 
         const third_party = 'https://byabbe.se/on-this-day/'
@@ -109,13 +110,20 @@ jQuery(document).ready(function($) {
                         })
 
 
-                          table+=  '<td class="active"> <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" /></td>'
+                        let year = new Date()
+
+                       let newyear = index.year+'-'+month+'-'+day, clearyear = newyear.replace(" ", "-")
+
+                        console.log(clearyear)
+
+                        table+=  '<td class="active"> <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" /></td>'
                           table+=  '<td> '+x+'</td>'
 
 
-                          table+=  '<td> '+index.description+'</td>'
-                          table+=  '<td>'+index.year+'</td>'
+                          table+=  '<td id="data-desc"> '+index.description+'</td>'
+                          table+=  '<td id="data-year">'+clearyear+'</td>'
                           table+=  '<td id="data-image">'+image+'</td>'
+                          table+=  '<td id="data-summary">'+image+'</td>'
                             table+='</tr>'
                         x++
                     })
@@ -199,18 +207,47 @@ jQuery(document).ready(function($) {
 
         $("#selected").on("click", (e)=> {
             // console.log(e)
+
+            var items = []
             $("input.select-item:checked:checked").each(function (index,item) {
                         // items[index] = item.value;
 
-                        console.log(index)
+                      items[index] =  item.closest("tr")
 
-                console.log(item.closest("tr"))
+
+
+
 
 
                     });
-            var $item = $().closest("tr")   // Finds the closest row <tr>
-                .find(".nr")     // Gets a descendent with class="nr"
-                .text();
+
+            items.forEach((e, g)=> {
+
+                let content = e.getElementsByTagName("td"), desc, img, year, summary
+
+                for (let a = 0; a< content.length; a++){
+                    if (content[a].id === "data-desc"){
+                      desc = content[a].innerText
+
+
+                    }
+                    if (content[a].id === "data-year"){
+                        year = content[a].innerText
+                    }
+                }
+
+                let history_data = {action:'set_form', title: year, excerpt: desc}
+
+                $.ajax({
+                    url: ajaxurl,
+                    method: "POST",
+                    data: history_data,
+                    dataType: "JSON"
+                }).done (res => {
+                    console.log(res)
+                })
+            })
+
         })
 
         //column checkbox select all or cancel

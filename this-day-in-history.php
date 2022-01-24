@@ -696,31 +696,35 @@ add_action( 'wp_ajax_nopriv_set_form', 'set_form'); //execute when logged out
 
 function set_form(){
 
-    $day = $_POST['day'];
-    $month = $_POST['month'];
-////
-    $history = json_decode(build_history($day, $month));
 //
-//    $data = array();
-//
-//
-//
-//    foreach ($history->data as $item):
-//
-//        $data[] = array(
-//
-//	        'title' => $item->title,
-//	        'year' => $item->year,
-//	        'general_url' => $item->wikipedia,
-//	        'description'=> $item->description,
-//	        'thumbnail'=> $item->thumbnail
-//        );
-//
-//    echo json_encode($item->year);
-//        endforeach;
+    $event_date = $_POST["year"];
+    $event_excerp = $_POST["excerpt"];
 
 
-    echo json_encode($history->data);
+	$post = array(
+		'comment_status' => 'closed',
+		'ping_status'    => 'closed',
+		'post_status'    => 'publish',
+		'post_title'     => $event_date,
+		'post_excerpt'     => $event_excerp,
+		'post_name'      => $event_excerp,
+		'post_content'   => $event_excerp,
+		'post_type'      => 'tdih_event',
+//		'tax_input'      => $event_type == -1 ? '' : array('event_type' => $event_type)
+	);
+
+    $result = wp_insert_post($post);
+//
+
+    switch ($result){
+        case true:
+            $response["success"] = "success";
+            case false : $response["error"] = "error";
+        default: ;
+    }
+
+
+    echo json_encode($response);
     wp_die();
 }
 
