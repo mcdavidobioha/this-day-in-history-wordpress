@@ -719,7 +719,9 @@ function set_form(){
     switch ($result){
         case true:
             $response["success"] = "success";
+            break;
             case false : $response["error"] = "error";
+            break;
         default: ;
     }
 

@@ -435,23 +435,54 @@ class TDIH_List_Table extends WP_List_Table {
                 ?>
                 <div id="myhistoryevents" style="display:none;">
 
+                    <div class="container">
 
 
+
+                    <div class="col-lg-12 d-flex justify-content-center " style="margin: 5px 0 5px 0; display: flex; justify-content: center">
                     <form >
-                        <div class="form-group" >
-                            <label for="exampleInputEmail1">Email address</label>
-                            <input class="form-control" placeholder="Select Date" type="date" name="evdate" id="evdate">
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">Event Calendar</label>
+                            <input class="form-control" placeholder="Select Date" style="padding: 10px" type="date" name="evdate" id="evdate">
                         </div>
                         <input hidden name="set_form">
+                        <div class="mt-3 text-center">
                         <button class="btn btn-primary" type="button" name="getevdate" id="getevdate">Fetch Events</button>
-                    </form>
-                        <div id="table-root">
-
+                        <button class="btn btn-primary d-none" type="button" disabled id="loading-events">
+                            <span class="spinner-border spinner-border-sm " role="status" aria-hidden="true" ></span>
+                            Loading...
+                        </button>
                         </div>
-                    <div class="btn-group d-flex flex-wrap justify-content-center" role="group">
-                        <button id="select-all" class="btn btn-outline-primary mr-2">SelectAll/Cancel</button>
-                        <button id="select-invert" class="btn btn-outline-primary mr-2">Invert</button>
-                        <button id="selected" class="btn btn-primary">Import Selected</button>
+                    </form>
+                    </div>
+<!--                        <div id="table-root">-->
+<!---->
+<!--                        </div>-->
+
+<!--                    <table class="table table-striped table-responsive " width="100%">-->
+<!--                        <thead>-->
+<!--                        <tr>-->
+<!--                            <th class="active">-->
+<!--                                <input type="checkbox" class="select-all checkbox" name="select-all">-->
+<!--                            </th>-->
+<!--                            <th>S/N</th>-->
+<!--                            <th>Thumbnail</th>-->
+<!--                            <th>On This Day</th>-->
+<!--                            <th>Summary</th>-->
+<!--                        </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody id="table-root">-->
+<!---->
+<!--                        </tbody>-->
+<!--                    </table>-->
+
+                    <div id="table-root">
+
+                    </div>
+                    <div class=" col-lg-12 btn-group mt-3 d-none" style="display: flex; justify-content: space-between" role="group" id="import-btn">
+                        <button id="select-all" class="btn btn-outline-primary btn-sm " style="margin-right: 10px; width: 100px !important;" >SelectAll/Cancel</button>
+
+                        <button id="selected" class="btn btn-primary btn-sm" style="width: 100px !important;">Import Selected</button>
                     </div>
 
                     </div>
