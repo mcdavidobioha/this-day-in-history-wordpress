@@ -724,9 +724,9 @@ n/
 
     switch ($result){
         case true:
-            $response["success"] = "success";
+            $response["status"] = "success";
             break;
-            case false : $response["error"] = "error";
+            case false : $response["status"] = "error";
             break;
         default: ;
     }

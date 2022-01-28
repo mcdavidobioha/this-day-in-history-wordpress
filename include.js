@@ -234,8 +234,9 @@ jQuery(document).ready(function ($) {
 
 
             console.log(items.length)
+            // console.log(e)
 
-            // if (items.length > 0 ) {
+
                 $("input.select-item:checked:checked").each(function (index, item) {
 
 
@@ -243,6 +244,7 @@ jQuery(document).ready(function ($) {
 
 
                 });
+            if (items.length > 0 ) {
 
                 items.forEach((e, g) => {
 
@@ -275,12 +277,14 @@ jQuery(document).ready(function ($) {
                         data: history_data,
                         dataType: "JSON"
                     }).done(res => {
-                        console.log(res)
+                       if (res.status === "success"){
+                           alert( g + " Events imported")
+                       }
                     })
                 })
-            // }else {
-            //     alert("No events selected")
-            // }
+            }else {
+                alert("No events selected")
+            }
 
         })
 
