@@ -699,6 +699,12 @@ function set_form(){
 //
     $event_date = $_POST["year"];
     $event_excerp = $_POST["excerpt"];
+    $image = $_POST["image"];
+    $summary = $_POST["content"];
+    $content = "<p>
+.''
+n/
+</p>";
 
 
 	$post = array(

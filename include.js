@@ -121,14 +121,17 @@ jQuery(document).ready(function ($) {
                                     if (response !== "" && response.type !== "https://mediawiki.org/wiki/HyperSwitch/errors/not_found" && response.title !== "Not found.") {
 
                                          if (typeof response.originalimage !== "undefined" || typeof response.thumbnail !== "undefined") {
-                                             image = (response.originalimage.source !== "" || response.thumbnail.source !== "" && response.originalimage.source !== undefined && response.thumbnail.source !== undefined ) ? response.originalimage.source : response.thumbnail.source
+                                             if(response.originalimage.source !== " " || response.thumbnail.source !== " " && response.originalimage.source !== undefined && response.thumbnail.source !== undefined ) {
+                                                 image = response.originalimage.source
+                                             }else if(response.originalimage.source !== " " || response.thumbnail.source !== " " && response.originalimage.source !== undefined && response.thumbnail.source !== undefined){
+                                              image =   response.thumbnail.source
+                                             }else {
+                                             image =  "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/1024px-No_image_available.svg.png" }
+
                                          }
 
                                         detail = (typeof response.extract !== "undefined" && response.extract !== "") ? response.extract : "";
 
-                                    }else
-                                    {
-                                        image = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/1024px-No_image_available.svg.png";
                                     }
 
 
@@ -229,7 +232,10 @@ jQuery(document).ready(function ($) {
 
             var items = []
 
-            if (items.length > 0 ) {
+
+            console.log(items.length)
+
+            // if (items.length > 0 ) {
                 $("input.select-item:checked:checked").each(function (index, item) {
 
 
@@ -272,9 +278,9 @@ jQuery(document).ready(function ($) {
                         console.log(res)
                     })
                 })
-            }else {
-                alert("No events selected")
-            }
+            // }else {
+            //     alert("No events selected")
+            // }
 
         })
 
