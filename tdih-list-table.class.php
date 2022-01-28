@@ -479,11 +479,11 @@ class TDIH_List_Table extends WP_List_Table {
                     <div id="table-root">
 
                     </div>
-                    <div class=" col-lg-12 btn-group mt-3 d-none" style="display: flex; justify-content: space-between" role="group" id="import-btn">
-                        <button id="select-all" class="btn btn-outline-primary btn-sm " style="margin-right: 10px; width: 100px !important;" >SelectAll/Cancel</button>
+                        <div class=" col-lg-12 btn-group mt-3 d-none position-sticky fixed-bottom bg-white" style="display: flex; justify-content: space-between" role="group" id="import-btn">
+                            <button id="select-all" class="btn btn-outline-primary btn-sm " style="margin-right: 10px; width: 100px !important;" >SelectAll/Cancel</button>
 
-                        <button id="selected" class="btn btn-primary btn-sm" style="width: 100px !important;">Import Selected</button>
-                    </div>
+                            <button id="selected" class="btn btn-primary btn-sm" style="width: 100px !important;">Import Selected</button>
+                        </div>
 
                     </div>
                 </div>

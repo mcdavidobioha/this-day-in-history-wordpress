@@ -44,7 +44,6 @@ jQuery(document).ready(function ($) {
 
                             // let timeout = setTimeout( async () =>{
 
-
                             await $.ajax({
                                 url: channel,
                                 method: 'GET',
@@ -78,8 +77,6 @@ jQuery(document).ready(function ($) {
                                 table += '</thead>'
                                 table += '<tbody >'
 
-                                var image = []
-                                var detail = []
 
 
                                 events.forEach((index, value) => {
@@ -100,31 +97,46 @@ jQuery(document).ready(function ($) {
 
                                     table += '<tr> '
 
-                                    $.ajax({
+                                    var yts =     $.ajax({
                                         url: wiki_url + titleslug,
                                         method: 'GET',
                                         dataType: "json",
+                                        global: false,
+                                        async:false,
                                         success: function (res) {
 
-                                            if (res !== "" && res.type !== "https://mediawiki.org/wiki/HyperSwitch/errors/not_found" && res.title !== "Not found.") {
-                                                image[value] = (typeof res.originalimage !== "undefined" || typeof res.thumbnail !== "undefined" && res.originalimage.source !== "" || res.thumbnail.source !== "") ? res.originalimage.source : res.thumbnail.source
-
-                                                detail[value] = (typeof res.extract !== "undefined" && res.extract !== "") ? res.extract : "";
-
-                                            }
+                                          return res
 
                                         }
-                                    })
+
+
+                                    }).responseText
+
+
+
+
+                                    let response = JSON.parse(yts), image = "", detail = "";
+
+
+                                    if (response !== "" && response.type !== "https://mediawiki.org/wiki/HyperSwitch/errors/not_found" && response.title !== "Not found.") {
+
+                                         if (typeof response.originalimage !== "undefined" || typeof response.thumbnail !== "undefined") {
+                                             image = (response.originalimage.source !== "" || response.thumbnail.source !== "" && response.originalimage.source !== undefined && response.thumbnail.source !== undefined ) ? response.originalimage.source : response.thumbnail.source
+                                         }
+
+                                        detail = (typeof response.extract !== "undefined" && response.extract !== "") ? response.extract : "";
+
+                                    }
+
+
 
                                     table += '<td class="active"> <input type="checkbox" class="select-item checkbox" name="select-item" value="1000" /></td>'
                                     table += '<td> ' + x + '</td>'
-                                    table += '<td id="data-image">' + image + '</td>'
+                                    table += '<td id="data-image"><img src="' + image + '" class="img-thumbnail img-fluid"> </td>'
                                     table += '<td id="data-desc"> ' + index.description + '</td>'
                                     table += '<td id="data-year">' + clearyear + '</td>'
                                     table += '<td id="data-summary">' + detail + '</td>'
-
                                     table += '</tr>'
-
                                     x++
                                 })
 
@@ -136,7 +148,6 @@ jQuery(document).ready(function ($) {
                             })
                                 .catch(e => {
 
-                                    console.log(e)
                                     if (e.statusText === "timeout"){
                                         spinnerbtn.addClass("d-none")
                                         evbtn.removeClass("d-none")
@@ -158,13 +169,7 @@ jQuery(document).ready(function ($) {
 
 
                             })
-                            //     if (timeout) {
-                            //         clearTimeout(timeout)
-                            //         spinnerbtn.addClass("d-none")
-                            //         evbtn.removeClass("d-none")
-                            //         alert("Process Timeout")
-                            //     }
-                            // }, 5000)
+
 
 
                         } else {
@@ -217,13 +222,13 @@ jQuery(document).ready(function ($) {
         // });
 
         $("#selected").on("click", (e) => {
-            // console.log(e)
+
 
             var items = []
 
             if (items.length > 0 ) {
                 $("input.select-item:checked:checked").each(function (index, item) {
-                    // items[index] = item.value;
+
 
                     items[index] = item.closest("tr")
 
@@ -242,6 +247,13 @@ jQuery(document).ready(function ($) {
                         }
                         if (content[a].id === "data-year") {
                             year = content[a].innerText
+                        }
+                        if (content[a].id === "data-image"){
+
+
+                        }
+                        if (content[a].id === "data-summary"){
+                            
                         }
                     }
 

@@ -34,14 +34,16 @@ function tdih_shortcode($atts) {
 
 	$limit = $max_rows > 0 ? ' LIMIT '.$max_rows : '';
 
-	$events = $wpdb->get_results("SELECT p.ID, LEFT(p.post_title, LENGTH(p.post_title) - 6) AS event_year, p.post_content AS event_name, t.name AS event_type FROM ".$wpdb->prefix."posts p LEFT JOIN ".$wpdb->prefix."term_relationships tr ON p.ID = tr.object_id LEFT JOIN ".$wpdb->prefix."term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id   AND tt.taxonomy='event_type' LEFT JOIN ".$wpdb->prefix."terms t ON tt.term_id = t.term_id WHERE p.post_type = 'tdih_event'".$when.$filter.$order.$limit);
+	$events = $wpdb->get_results("SELECT p.ID, LEFT(p.post_title, LENGTH(p.post_title) - 6) AS event_year, p.post_content AS event_name, t.name AS event_type FROM ".$wpdb->prefix."posts p LEFT JOIN ".$wpdb->prefix."term_relationships tr ON p.ID = tr.object_id LEFT JOIN ".$wpdb->prefix."term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id   AND tt.taxonomy='event_type' LEFT JOIN ".$wpdb->prefix."terms t ON tt.term_id = t.term_id WHERE p.post_type = 'tdih_event'".$filter.$order.$limit);
+
+//	return $events;
 
 	if (!empty($events)) {
 
 		$event_type = '.';
 
 		if ($class != '') { $class = ' '.$class; }
-
+//
 		$text = '<dl class="tdih_list'.$class.'">';
 
 		foreach ($events as $e => $values) {
@@ -63,7 +65,7 @@ function tdih_shortcode($atts) {
 
 				$text .= '<span class="tdih_event_year">'.$year.'</span>  ';
 			}
-
+//
 			$title = get_extended($events[$e]->event_name);
 
 			$text .= '<span class="tdih_event_name">';
@@ -93,7 +95,9 @@ function tdih_shortcode($atts) {
 
 		$text .= '</dl>';
 
-	} else {
+	}
+
+	else {
 
 		$options = get_option('tdih_options');
 
@@ -101,6 +105,8 @@ function tdih_shortcode($atts) {
 	}
 
 	return $text;
+
+//	echo "Hello";
 }
 
 add_shortcode('tdih', 'tdih_shortcode');
@@ -148,7 +154,7 @@ function tdih_tab_shortcode($atts) {
 
 	$order .= ', p.post_content ASC';
 
-	$events = $wpdb->get_results("SELECT p.ID, p.post_title AS event_date, p.post_content AS event_name, t.name AS event_type FROM ".$wpdb->prefix."posts p LEFT JOIN ".$wpdb->prefix."term_relationships tr ON p.ID = tr.object_id LEFT JOIN ".$wpdb->prefix."term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id   AND tt.taxonomy='event_type' LEFT JOIN ".$wpdb->prefix."terms t ON tt.term_id = t.term_id WHERE p.post_type = 'tdih_event'".$when.$filter.$order);
+	$events = $wpdb->get_results("SELECT p.ID, p.post_title AS event_date, p.post_content AS event_name, t.name AS event_type FROM ".$wpdb->prefix."posts p LEFT JOIN ".$wpdb->prefix."term_relationships tr ON p.ID = tr.object_id LEFT JOIN ".$wpdb->prefix."term_taxonomy tt ON tr.term_taxonomy_id = tt.term_taxonomy_id   AND tt.taxonomy='event_type' LEFT JOIN ".$wpdb->prefix."terms t ON tt.term_id = t.term_id WHERE p.post_type = 'tdih_event'".$filter.$order);
 
 	if (!empty($events)) {
 
