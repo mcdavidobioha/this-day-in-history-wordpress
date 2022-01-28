@@ -126,6 +126,9 @@ jQuery(document).ready(function ($) {
 
                                         detail = (typeof response.extract !== "undefined" && response.extract !== "") ? response.extract : "";
 
+                                    }else
+                                    {
+                                        image = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/No_image_available.svg/1024px-No_image_available.svg.png";
                                     }
 
 
@@ -250,14 +253,15 @@ jQuery(document).ready(function ($) {
                         }
                         if (content[a].id === "data-image"){
 
-
+                            img = content[a].innerText
                         }
                         if (content[a].id === "data-summary"){
-                            
+
+                            summary = content[a].innerText
                         }
                     }
 
-                    let history_data = {action: 'set_form', title: year, excerpt: desc}
+                    let history_data = {action: 'set_form', title: year, excerpt: desc, image: img, content: summary}
 
                     $.ajax({
                         url: ajaxurl,
